@@ -1,0 +1,33 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "public/images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "pages"
+    label: "Pages"
+    files:
+      - label: "Hero Section"
+        name: "hero"
+        file: "src/content/hero.json"
+        fields:
+          - {label: "Tagline", name: "tagline", widget: "text"}
+      - label: "About Section"
+        name: "about"
+        file: "src/content/about.json"
+        fields:
+          - {label: "About Text", name: "aboutText", widget: "text"}
+  - name: "practice_areas"
+    label: "Practice Areas"
+    folder: "src/content/practice_areas"
+    create: true
+    slug: "{{id}}"
+    extension: "json"
+    format: "json"
+    fields:
+      - {label: "Title", name: "title", widget: "string"}
+      - {label: "ID", name: "id", widget: "string", hint: "Unique identifier (e.g., criminal-law)"}
+      - {label: "Icon", name: "icon", widget: "string", hint: "Lucide icon name (e.g., Gavel, Scale, HeartHandshake, Building2, HeartCrack, FileSearch)"}
+      - {label: "Description", name: "desc", widget: "text"}
